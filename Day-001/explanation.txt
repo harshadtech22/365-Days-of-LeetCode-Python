@@ -1,0 +1,20 @@
+
+Explanation of the Code:
+
+1. seen = {}
+   Creates an empty dictionary to store numbers and their indices.
+
+2. enumerate(nums)
+   Provides both the index (i) and the current number (num) during iteration.
+
+3. complement = target - num
+   Calculates the number required to reach the target.
+
+4. if complement in seen
+   Checks whether the required number has already been stored in the dictionary.
+
+5. return [seen[complement], i]
+   Returns the index of the previously stored number and the current index.
+
+6. seen[num] = i
+   Stores the current number and its index for future comparisons.

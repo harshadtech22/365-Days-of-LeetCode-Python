@@ -1,0 +1,71 @@
+
+DAY 2 - LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+
+LeetCode Problem: 3
+Difficulty: Medium
+Language: Python 3
+Topics: String, Sliding Window, Hash Set
+
+PROBLEM:
+Given a string s, find the length of the longest substring
+without duplicate characters.
+
+EXPLANATION OF THE CODE:
+
+1. seen = set()
+   Creates an empty set to store unique characters in the
+   current substring.
+
+2. left = 0
+   Initializes the left pointer at index 0. It represents
+   the starting position of the current substring.
+
+3. max_length = 0
+   Stores the maximum length of a valid substring found so far.
+
+4. for right in range(len(s))
+   Traverses the string from left to right. The right variable
+   represents the index of the current character.
+
+5. while s[right] in seen
+   Checks whether the current character already exists in
+   the set. If it exists, a duplicate is detected.
+
+6. seen.remove(s[left])
+   Removes the character at the left pointer from the set
+   to eliminate the duplicate.
+
+7. left += 1
+   Moves the left pointer one position forward until the
+   current window contains unique characters.
+
+8. seen.add(s[right])
+   Adds the current character to the set after removing
+   any duplicate characters.
+
+9. max_length = max(max_length, right - left + 1)
+   Calculates the current substring length and updates
+   the maximum length if the current length is greater.
+
+10. return max_length
+    Returns the length of the longest substring without
+    repeating characters.
+
+APPROACH:
+Used the Sliding Window technique with a Python Set.
+Two pointers maintain a valid substring. When a duplicate
+character appears, the left pointer moves forward until
+the duplicate is removed.
+
+COMPLEXITY ANALYSIS:
+Time Complexity: O(n)
+Space Complexity: O(min(n, k))
+
+KEY LEARNINGS:
+1. Understanding the Sliding Window technique.
+2. Using Python Sets to identify duplicate characters.
+3. Understanding the Two Pointer approach.
+4. Optimizing string problems using O(n) time complexity.
+
+PROBLEM LINK:
+https://leetcode.com/problems/longest-substring-without-repeating-characters/
